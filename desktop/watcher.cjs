@@ -52,23 +52,34 @@ function playSound(kind) {
   ps.unref();
 }
 
-let balloonShownForEpisode = false;
-function notifyTvWithoutPort() {
-  if (balloonShownForEpisode) return;
-  balloonShownForEpisode = true;
-  log('NOTICE: TradingView is running without the debug port');
+function balloon(text, seconds = 8) {
   const script = [
     'Add-Type -AssemblyName System.Windows.Forms;',
     '$n = New-Object System.Windows.Forms.NotifyIcon;',
     '$n.Icon = [System.Drawing.SystemIcons]::Information;',
     '$n.Visible = $true;',
-    '$n.ShowBalloonTip(8000, "TV Order Voice", "TradingView が通常起動のため音声が無効です。完全に閉じてから「TradingView Order Voice」ショートカットで起動してください。", [System.Windows.Forms.ToolTipIcon]::Info);',
-    'Start-Sleep -Seconds 9;',
+    `$n.ShowBalloonTip(${seconds * 1000}, "TV Order Voice", "${text.replace(/"/g, "'")}", [System.Windows.Forms.ToolTipIcon]::Info);`,
+    `Start-Sleep -Seconds ${seconds + 1};`,
     '$n.Dispose();'
   ].join(' ');
   const ps = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script],
     { detached: true, stdio: 'ignore', windowsHide: true });
   ps.unref();
+}
+
+let balloonShownForEpisode = false;
+function notifyTvWithoutPort() {
+  if (balloonShownForEpisode) return;
+  balloonShownForEpisode = true;
+  log('NOTICE: TradingView is running without the debug port');
+  balloon('TradingView が通常起動のため音声が無効です。完全に閉じてから「TradingView Order Voice」ショートカットで起動してください。');
+}
+
+let attachedBalloonShown = false;
+function notifyAttachedOnce() {
+  if (attachedBalloonShown) return;
+  attachedBalloonShown = true;
+  balloon('TradingView に接続しました。約定音声が有効です。', 5);
 }
 
 function tvProcessRunning() {
@@ -140,6 +151,7 @@ async function attach(target) {
   await cdp.call('Runtime.evaluate', { expression: injectSource, returnByValue: true });
   sessions.set(target.id, cdp);
   log(`attached: ${target.id} ${String(target.title || '').slice(0, 60)}`);
+  notifyAttachedOnce();
   if (selftestState === 'pending') {
     selftestState = 'awaiting';
     const fake = `(() => {

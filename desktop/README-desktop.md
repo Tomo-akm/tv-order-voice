@@ -1,18 +1,25 @@
-# TV Order Voice — Desktop版 (CDP) v0.2
+# TV Order Voice — Desktop版 (CDP) v0.3
 
 Chrome拡張 (content.js v2.7.2) と同じ判定ロジック・同じWAV音声を、
 TradingView デスクトップ版に CDP (Chrome DevTools Protocol) 経由で移植した版。
 
-## 使い方（初回セットアップ1回だけ）
+## インストール（ダブルクリックだけ）
 
-1. このフォルダ一式を用意する（watcher.exe 入りの配布 zip 推奨）
-2. `install.ps1` を右クリック →「PowerShell で実行」
-   - `%LOCALAPPDATA%\TVOrderVoice` にコピーされる
-   - ウォッチャーが Windows ログイン時に自動起動するようになる（スタートアップ登録）
+1. 配布 zip を展開する
+2. **`install.bat` をダブルクリック** する
+   - PowerShell の実行ポリシーは自動で回避される（管理者権限は不要）
+   - `%LOCALAPPDATA%\TVOrderVoice` にコピーされ、ウォッチャーが
+     Windows ログイン時に自動起動するようになる
    - デスクトップに **「TradingView Order Voice」ショートカット** ができる
+   - 最後にウォッチャーが起動し、成功したかどうかが画面に表示される
 3. 以後はそのショートカットから TradingView を起動するだけ。
-   ウォッチャーは常駐していて、TradingView がデバッグポート付きで
-   起動したら自動で接続する
+   ウォッチャーは常駐していて、TradingView に自動で接続し、
+   接続できたらバルーンで知らせる
+
+- 再度 install.bat を実行すればそのまま上書き更新される
+  （古いウォッチャーは自動で停止・再起動するので音が二重にならない）
+- やめたいときは **`uninstall.bat`**（ショートカット削除＋ウォッチャー
+  停止。本体フォルダの削除は確認してから）
 
 通常のアイコンから TradingView を起動してしまった場合は、後から接続
 できないため、ウォッチャーがバルーン通知で知らせる。その場合は
@@ -28,6 +35,8 @@ TradingView を完全に閉じて、専用ショートカットから起動し�
 
 ## 構成
 
+- `install.bat` / `install.ps1` — 初回セットアップ
+- `uninstall.bat` / `uninstall.ps1` — アンインストール
 - `watcher.cjs` / `watcher.exe` — ウォッチャー本体。CDP
   `http://127.0.0.1:9222` を監視し、ページに inject.js を注入。
   `__tvovPlay` バインドでイベントを受け、sounds/*.wav を
@@ -38,7 +47,7 @@ TradingView を完全に閉じて、専用ショートカットから起動し�
   volume 0.9）。編集してウォッチャーを再起動すれば反映
 - `start-tv-voice.ps1` — TradingView を
   `--remote-debugging-port=9222` 付きで起動するランチャー
-- `install.ps1` — 初回セットアップ（コピー＋自動起動＋ショートカット）
+  （デスクトップショートカットの実体。黒い画面は出ない）
 - `build-exe.ps1` — watcher.exe のビルド（要 Node 24、開発者向け）
 - `sounds/` — 拡張と同じ6個のWAV
 
@@ -52,9 +61,17 @@ TradingView を完全に閉じて、専用ショートカットから起動し�
 - **セルフテスト PASS**: 偽トースト ("Market order executed on" +
   Buy 1 at 3,655.310) を注入 → `order-filled-1.wav` 再生
   （node 版・exe 版の両方で確認）
-- **自動起動を実機確認**: install.ps1 実行後、ウォッチャーが
-  `%LOCALAPPDATA%\TVOrderVoice` から常駐し、起動中の TradingView に
-  自動接続した
+- **install.bat のダブルクリック相当の実行を実機確認**: 日本語表示、
+  自動起動登録、ショートカット作成、ウォッチャー起動まで全ステップ
+  [OK]。再インストール（上書き更新）も確認済み
+
+## 開発メモ
+
+- .ps1 は **UTF-8 BOM 付き** で保存すること。BOM なし UTF-8 は
+  Windows PowerShell 5.1 が Shift-JIS と誤読し、日本語文字列が
+  壊れて構文エラーになる（v0.3 で実際に踏んだ）
+- .bat は **CRLF 改行** で保存すること（LF のみだと cmd.exe が
+  ラベルや行を誤読することがある）
 
 ## 残りの確認
 

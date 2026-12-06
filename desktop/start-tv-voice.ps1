@@ -1,4 +1,4 @@
-# TV Order Voice (Desktop) launcher
+﻿# TV Order Voice (Desktop) launcher
 # Starts TradingView Desktop with the CDP debug port. The watcher is
 # normally already resident (install.ps1 registers it at logon); this
 # script starts it too if it is not running.
@@ -37,18 +37,22 @@ function Start-Watcher {
   }
 }
 
+function Show-Message($text) {
+  try {
+    Add-Type -AssemblyName System.Windows.Forms
+    [System.Windows.Forms.MessageBox]::Show($text, 'TV Order Voice') | Out-Null
+  } catch { Write-Host $text }
+}
+
 $tv = Get-Process -Name 'TradingView' -ErrorAction SilentlyContinue
 if (-not (Test-Cdp)) {
   if ($tv) {
-    Write-Host 'TradingView is already running without the debug port.'
-    Write-Host 'Close TradingView completely, then run this launcher again.'
-    Read-Host 'Press Enter to exit'
+    Show-Message "TradingView が既に起動しています（音声が効かない起動方法です）。`nTradingView を完全に閉じてから、このショートカットでもう一度起動してください。"
     exit 1
   }
   $pkg = Get-AppxPackage -Name 'TradingView.Desktop'
   if (-not $pkg) {
-    Write-Host 'TradingView Desktop is not installed.'
-    Read-Host 'Press Enter to exit'
+    Show-Message 'TradingView Desktop がインストールされていません。'
     exit 1
   }
   $exePath = Join-Path $pkg.InstallLocation 'TradingView.exe'
@@ -56,8 +60,7 @@ if (-not (Test-Cdp)) {
   Write-Host 'TradingView Desktop starting with debug port 9222...'
   for ($i = 0; $i -lt 20 -and -not (Test-Cdp); $i++) { Start-Sleep -Seconds 1 }
   if (-not (Test-Cdp)) {
-    Write-Host 'Debug port did not come up. Start TradingView once normally, close it, and retry.'
-    Read-Host 'Press Enter to exit'
+    Show-Message 'TradingView の起動を確認できませんでした。一度通常どおり起動して閉じてから、もう一度お試しください。'
     exit 1
   }
 }
