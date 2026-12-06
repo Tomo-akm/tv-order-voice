@@ -1,0 +1,628 @@
+{
+ "account": "toast-test",
+ "generated_at": "2026-12-02T18:47:11.855Z",
+ "recStartWall": 1796237076004,
+ "timeOrigin": 1796237076978.9,
+ "marks": [
+  {
+   "label": "setup",
+   "at": "2026-12-02T18:44:55.116Z",
+   "plays": 0,
+   "toasts": 0
+  },
+  {
+   "label": "A_before",
+   "at": "2026-12-02T18:44:55.845Z",
+   "plays": 0,
+   "toasts": 0
+  },
+  {
+   "label": "A_market_entry",
+   "at": "2026-12-02T18:45:00.880Z",
+   "plays": 2,
+   "toasts": 0
+  },
+  {
+   "label": "A2_manual_close_plain",
+   "at": "2026-12-02T18:45:11.872Z",
+   "plays": 4,
+   "toasts": 0
+  },
+  {
+   "label": "B_before",
+   "at": "2026-12-02T18:45:12.679Z",
+   "plays": 4,
+   "toasts": 0
+  },
+  {
+   "label": "B_limit_placed",
+   "at": "2026-12-02T18:45:16.720Z",
+   "plays": 6,
+   "toasts": 0
+  },
+  {
+   "label": "B_limit_cancelled",
+   "at": "2026-12-02T18:45:22.962Z",
+   "plays": 6,
+   "toasts": 0
+  },
+  {
+   "label": "C_before",
+   "at": "2026-12-02T18:45:22.981Z",
+   "plays": 6,
+   "toasts": 0
+  },
+  {
+   "label": "C_limit_fill",
+   "at": "2026-12-02T18:45:27.993Z",
+   "plays": 6,
+   "toasts": 0
+  },
+  {
+   "label": "C_cleanup_close",
+   "at": "2026-12-02T18:45:37.793Z",
+   "plays": 8,
+   "toasts": 0
+  },
+  {
+   "label": "D_bracket_entry",
+   "at": "2026-12-02T18:45:44.129Z",
+   "plays": 10,
+   "toasts": 0
+  },
+  {
+   "label": "E_manual_close_bracket",
+   "at": "2026-12-02T18:45:55.169Z",
+   "plays": 12,
+   "toasts": 0
+  },
+  {
+   "label": "F_bracket_entry",
+   "at": "2026-12-02T18:46:02.750Z",
+   "plays": 14,
+   "toasts": 0
+  },
+  {
+   "label": "F_after_modify",
+   "at": "2026-12-02T18:46:11.982Z",
+   "plays": 14,
+   "toasts": 0
+  },
+  {
+   "label": "G_bracket_entry",
+   "at": "2026-12-02T18:46:26.932Z",
+   "plays": 18,
+   "toasts": 0
+  },
+  {
+   "label": "G_after_modify",
+   "at": "2026-12-02T18:46:36.172Z",
+   "plays": 18,
+   "toasts": 0
+  },
+  {
+   "label": "H_bracket_entry",
+   "at": "2026-12-02T18:46:51.121Z",
+   "plays": 22,
+   "toasts": 0
+  },
+  {
+   "label": "H_lone_sl_cancel",
+   "at": "2026-12-02T18:47:00.848Z",
+   "plays": 22,
+   "toasts": 0
+  },
+  {
+   "label": "H_cleanup_close",
+   "at": "2026-12-02T18:47:09.127Z",
+   "plays": 24,
+   "toasts": 0
+  }
+ ],
+ "plays": [
+  {
+   "ev": "call",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 19298.70000000298,
+   "wall": 1796237096277
+  },
+  {
+   "ev": "playing",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 19359,
+   "wall": 1796237096338
+  },
+  {
+   "ev": "call",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 29725.10000000894,
+   "wall": 1796237106704
+  },
+  {
+   "ev": "playing",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 29743.40000000596,
+   "wall": 1796237106722
+  },
+  {
+   "ev": "call",
+   "kind": "order-pending",
+   "file": "sounds/order-pending.wav",
+   "t": 36280.90000000596,
+   "wall": 1796237113259
+  },
+  {
+   "ev": "playing",
+   "kind": "order-pending",
+   "file": "sounds/order-pending.wav",
+   "t": 36332.40000000596,
+   "wall": 1796237113311
+  },
+  {
+   "ev": "call",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 55622.79999999702,
+   "wall": 1796237132601
+  },
+  {
+   "ev": "playing",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 55641.10000000894,
+   "wall": 1796237132620
+  },
+  {
+   "ev": "call",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 62978.79999999702,
+   "wall": 1796237139957
+  },
+  {
+   "ev": "playing",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 63001.29999999702,
+   "wall": 1796237139980
+  },
+  {
+   "ev": "call",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 73143.5,
+   "wall": 1796237150122
+  },
+  {
+   "ev": "playing",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 73151.29999999702,
+   "wall": 1796237150130
+  },
+  {
+   "ev": "call",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 81664.60000000894,
+   "wall": 1796237158643
+  },
+  {
+   "ev": "playing",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 81707.60000000894,
+   "wall": 1796237158686
+  },
+  {
+   "ev": "call",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 99488.29999999702,
+   "wall": 1796237176467
+  },
+  {
+   "ev": "playing",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 99509.10000000894,
+   "wall": 1796237176488
+  },
+  {
+   "ev": "call",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 105779,
+   "wall": 1796237182758
+  },
+  {
+   "ev": "playing",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 105802.40000000596,
+   "wall": 1796237182781
+  },
+  {
+   "ev": "call",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 123623.60000000894,
+   "wall": 1796237200602
+  },
+  {
+   "ev": "playing",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 123640.70000000298,
+   "wall": 1796237200619
+  },
+  {
+   "ev": "call",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 130030.40000000596,
+   "wall": 1796237207009
+  },
+  {
+   "ev": "playing",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 130043.20000000298,
+   "wall": 1796237207022
+  },
+  {
+   "ev": "call",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 147069.10000000894,
+   "wall": 1796237224048
+  },
+  {
+   "ev": "playing",
+   "kind": "order-filled",
+   "file": "sounds/order-filled-1.wav",
+   "t": 147105.20000000298,
+   "wall": 1796237224084
+  }
+ ],
+ "toasts": [],
+ "consoleLogs": [
+  {
+   "wall": 1796237080116,
+   "text": "[TV Order Voice] unmatched | PositionsOrdersOrder historyBalance historyActivity logTrade historyAnalyticsMore"
+  },
+  {
+   "wall": 1796237080178,
+   "text": "[TV Order Voice] unmatched | SymbolSideTypeQuantityLimit priceStop priceFill priceStatusCommissionPlacing timeClosing timeOrder IDLevel IDLeverageMargin"
+  },
+  {
+   "wall": 1796237080181,
+   "text": "[TV Order Voice] unmatched | SymbolSideTypeQuantityLimit priceStop priceFill priceTake profitStop lossInstructionStatusPlacing timeOrder IDLevel IDExpiryLeverageMargin"
+  },
+  {
+   "wall": 1796237080203,
+   "text": "[TV Order Voice] unmatched | Order DOM"
+  },
+  {
+   "wall": 1796237096142,
+   "text": "[TV Order Voice] unmatched | Order sent"
+  },
+  {
+   "wall": 1796237096276,
+   "text": "[TV Order Voice] order-placed strong | Market order placed on Market order placed on OANDA:XAUUSDCloseBuy 1"
+  },
+  {
+   "wall": 1796237096277,
+   "text": "[TV Order Voice] order-filled strong | Market order executed on Market order executed on OANDA:XAUUSDCloseBuy 1 at 3,655.180"
+  },
+  {
+   "wall": 1796237106704,
+   "text": "[TV Order Voice] order-placed strong | Market order placed on Market order placed on OANDA:XAUUSDCloseSell 1"
+  },
+  {
+   "wall": 1796237106704,
+   "text": "[TV Order Voice] order-filled strong | Market order executed on Market order executed on OANDA:XAUUSDCloseSell 1 at 3,654.160"
+  },
+  {
+   "wall": 1796237112948,
+   "text": "[TV Order Voice] unmatched | Order sent"
+  },
+  {
+   "wall": 1796237113260,
+   "text": "[TV Order Voice] order-pending strong | Limit order placed on Limit order placed on OANDA:XAUUSDCloseBuy 1 at 3,654.300"
+  },
+  {
+   "wall": 1796237113288,
+   "text": "[TV Order Voice] order-filled strong | Limit order executed on Limit order executed on OANDA:XAUUSDCloseBuy 1 at 3,653.910"
+  },
+  {
+   "wall": 1796237132601,
+   "text": "[TV Order Voice] order-placed strong | Market order placed on Market order placed on OANDA:XAUUSDCloseSell 1"
+  },
+  {
+   "wall": 1796237132601,
+   "text": "[TV Order Voice] order-filled strong | Market order executed on Market order executed on OANDA:XAUUSDCloseSell 1 at 3,652.070"
+  },
+  {
+   "wall": 1796237139893,
+   "text": "[TV Order Voice] unmatched | Order sent"
+  },
+  {
+   "wall": 1796237139957,
+   "text": "[TV Order Voice] order-placed strong | Market order placed on Market order placed on OANDA:XAUUSDCloseBuy 1"
+  },
+  {
+   "wall": 1796237139958,
+   "text": "[TV Order Voice] order-filled strong | Market order executed on Market order executed on OANDA:XAUUSDCloseBuy 1 at 3,652.030"
+  },
+  {
+   "wall": 1796237140135,
+   "text": "[TV Order Voice] order-placed strong | Stop Loss order placed on Stop Loss order placed on OANDA:XAUUSDCloseSell 1 at 3,650.870"
+  },
+  {
+   "wall": 1796237140230,
+   "text": "[TV Order Voice] order-placed strong | Stop Loss order modified on Stop Loss order modified on OANDA:XAUUSDCloseSell 1 at 3,650.870"
+  },
+  {
+   "wall": 1796237140251,
+   "text": "[TV Order Voice] order-placed strong | Take Profit order placed on Take Profit order placed on OANDA:XAUUSDCloseSell 1 at 3,653.030"
+  },
+  {
+   "wall": 1796237140251,
+   "text": "[TV Order Voice] order-placed strong | Take Profit order modified on Take Profit order modified on OANDA:XAUUSDCloseSell 1 at 3,653.030"
+  },
+  {
+   "wall": 1796237150063,
+   "text": "[TV Order Voice] order-cancelled strong | Stop Loss order cancelled on Stop Loss order cancelled on OANDA:XAUUSDCloseSell 1 at 3,650.870"
+  },
+  {
+   "wall": 1796237150069,
+   "text": "[TV Order Voice] order-cancelled strong | Take Profit order cancelled on Take Profit order cancelled on OANDA:XAUUSDCloseSell 1 at 3,653.030"
+  },
+  {
+   "wall": 1796237150122,
+   "text": "[TV Order Voice] order-placed strong | Market order placed on Market order placed on OANDA:XAUUSDCloseSell 1"
+  },
+  {
+   "wall": 1796237150122,
+   "text": "[TV Order Voice] order-filled strong | Market order executed on Market order executed on OANDA:XAUUSDCloseSell 1 at 3,651.380"
+  },
+  {
+   "wall": 1796237158531,
+   "text": "[TV Order Voice] unmatched | Order sent"
+  },
+  {
+   "wall": 1796237158643,
+   "text": "[TV Order Voice] order-placed strong | Market order placed on Market order placed on OANDA:XAUUSDCloseBuy 1"
+  },
+  {
+   "wall": 1796237158643,
+   "text": "[TV Order Voice] order-filled strong | Market order executed on Market order executed on OANDA:XAUUSDCloseBuy 1 at 3,652.460"
+  },
+  {
+   "wall": 1796237158824,
+   "text": "[TV Order Voice] order-placed strong | Stop Loss order placed on Stop Loss order placed on OANDA:XAUUSDCloseSell 1 at 3,651.480"
+  },
+  {
+   "wall": 1796237158905,
+   "text": "[TV Order Voice] order-placed strong | Stop Loss order modified on Stop Loss order modified on OANDA:XAUUSDCloseSell 1 at 3,651.480"
+  },
+  {
+   "wall": 1796237158925,
+   "text": "[TV Order Voice] order-placed strong | Take Profit order placed on Take Profit order placed on OANDA:XAUUSDCloseSell 1 at 3,653.640"
+  },
+  {
+   "wall": 1796237158937,
+   "text": "[TV Order Voice] order-placed strong | Take Profit order modified on Take Profit order modified on OANDA:XAUUSDCloseSell 1 at 3,653.640"
+  },
+  {
+   "wall": 1796237176400,
+   "text": "[TV Order Voice] order-cancelled strong | Stop Loss order cancelled on Stop Loss order cancelled on OANDA:XAUUSDCloseSell 1 at 3,651.480"
+  },
+  {
+   "wall": 1796237176466,
+   "text": "[TV Order Voice] order-cancelled strong | Take Profit order cancelled on Take Profit order cancelled on OANDA:XAUUSDCloseSell 1 at 3,653.640"
+  },
+  {
+   "wall": 1796237176467,
+   "text": "[TV Order Voice] order-placed strong | Market order placed on Market order placed on OANDA:XAUUSDCloseSell 1"
+  },
+  {
+   "wall": 1796237176467,
+   "text": "[TV Order Voice] order-filled strong | Market order executed on Market order executed on OANDA:XAUUSDCloseSell 1 at 3,651.600"
+  },
+  {
+   "wall": 1796237182707,
+   "text": "[TV Order Voice] unmatched | Order sent"
+  },
+  {
+   "wall": 1796237182757,
+   "text": "[TV Order Voice] order-placed strong | Market order placed on Market order placed on OANDA:XAUUSDCloseBuy 1"
+  },
+  {
+   "wall": 1796237182758,
+   "text": "[TV Order Voice] order-filled strong | Market order executed on Market order executed on OANDA:XAUUSDCloseBuy 1 at 3,652.520"
+  },
+  {
+   "wall": 1796237183034,
+   "text": "[TV Order Voice] order-placed strong | Stop Loss order placed on Stop Loss order placed on OANDA:XAUUSDCloseSell 1 at 3,651.100"
+  },
+  {
+   "wall": 1796237183122,
+   "text": "[TV Order Voice] order-placed strong | Stop Loss order modified on Stop Loss order modified on OANDA:XAUUSDCloseSell 1 at 3,651.100"
+  },
+  {
+   "wall": 1796237183142,
+   "text": "[TV Order Voice] order-placed strong | Take Profit order placed on Take Profit order placed on OANDA:XAUUSDCloseSell 1 at 3,653.260"
+  },
+  {
+   "wall": 1796237183154,
+   "text": "[TV Order Voice] order-placed strong | Take Profit order modified on Take Profit order modified on OANDA:XAUUSDCloseSell 1 at 3,653.260"
+  },
+  {
+   "wall": 1796237200538,
+   "text": "[TV Order Voice] order-cancelled strong | Stop Loss order cancelled on Stop Loss order cancelled on OANDA:XAUUSDCloseSell 1 at 3,651.100"
+  },
+  {
+   "wall": 1796237200572,
+   "text": "[TV Order Voice] order-cancelled strong | Take Profit order cancelled on Take Profit order cancelled on OANDA:XAUUSDCloseSell 1 at 3,653.260"
+  },
+  {
+   "wall": 1796237200602,
+   "text": "[TV Order Voice] order-placed strong | Market order placed on Market order placed on OANDA:XAUUSDCloseSell 1"
+  },
+  {
+   "wall": 1796237200602,
+   "text": "[TV Order Voice] order-filled strong | Market order executed on Market order executed on OANDA:XAUUSDCloseSell 1 at 3,651.930"
+  },
+  {
+   "wall": 1796237206888,
+   "text": "[TV Order Voice] unmatched | Order sent"
+  },
+  {
+   "wall": 1796237207009,
+   "text": "[TV Order Voice] order-placed strong | Market order placed on Market order placed on OANDA:XAUUSDCloseBuy 1"
+  },
+  {
+   "wall": 1796237207009,
+   "text": "[TV Order Voice] order-filled strong | Market order executed on Market order executed on OANDA:XAUUSDCloseBuy 1 at 3,651.990"
+  },
+  {
+   "wall": 1796237207158,
+   "text": "[TV Order Voice] order-placed strong | Stop Loss order placed on Stop Loss order placed on OANDA:XAUUSDCloseSell 1 at 3,651.250"
+  },
+  {
+   "wall": 1796237207169,
+   "text": "[TV Order Voice] order-placed strong | Stop Loss order modified on Stop Loss order modified on OANDA:XAUUSDCloseSell 1 at 3,651.250"
+  },
+  {
+   "wall": 1796237207169,
+   "text": "[TV Order Voice] order-placed strong | Take Profit order placed on Take Profit order placed on OANDA:XAUUSDCloseSell 1 at 3,653.410"
+  },
+  {
+   "wall": 1796237207183,
+   "text": "[TV Order Voice] order-placed strong | Take Profit order modified on Take Profit order modified on OANDA:XAUUSDCloseSell 1 at 3,653.410"
+  },
+  {
+   "wall": 1796237223962,
+   "text": "[TV Order Voice] order-cancelled strong | Stop Loss order cancelled on Stop Loss order cancelled on OANDA:XAUUSDCloseSell 1 at 3,651.250"
+  },
+  {
+   "wall": 1796237224047,
+   "text": "[TV Order Voice] order-cancelled strong | Take Profit order cancelled on Take Profit order cancelled on OANDA:XAUUSDCloseSell 1 at 3,653.410"
+  },
+  {
+   "wall": 1796237224047,
+   "text": "[TV Order Voice] order-placed strong | Market order placed on Market order placed on OANDA:XAUUSDCloseSell 1"
+  },
+  {
+   "wall": 1796237224048,
+   "text": "[TV Order Voice] order-filled strong | Market order executed on Market order executed on OANDA:XAUUSDCloseSell 1 at 3,651.150"
+  }
+ ],
+ "analysis": {
+  "verification_level": "FULL: real extension (instrumented copy, probe-only diff in play()) loaded in Chrome for Testing 151 via --load-extension; play() call + 'playing' event timestamps recorded in-page; PipeWire null-sink (tvtest) monitor recording cross-correlated against all 6 clips on this VM (numpy). Branded Google Chrome 158 ignored --load-extension (run 1 failed for this reason).",
+  "audio_correlation": {
+   "order-filled events (4 probed)": "best match sounds/order-filled-1.wav, normalized peak correlation 0.993 (next best clip <=0.36)",
+   "order-pending event (1 probed)": "best match sounds/order-pending.wav, 0.995 (next best <=0.39)",
+   "conclusion": "the clips the instrumentation reported are the clips actually audible on the audio sink"
+  },
+  "call_to_playing_ms": [
+   60.3,
+   18.3,
+   51.5,
+   18.3,
+   22.5,
+   7.8,
+   43.0,
+   20.8,
+   23.4,
+   17.1,
+   12.8,
+   36.1
+  ],
+  "patterns": [
+   {
+    "pattern": "a. market entry",
+    "expected": "order-filled-1",
+    "played": "order-filled-1",
+    "match": true,
+    "latency_toast_to_call_ms": 0,
+    "notes": "console-log receipt used as toast-time proxy (±few ms)"
+   },
+   {
+    "pattern": "b1. limit placed (resting->at market)",
+    "expected": "order-pending",
+    "played": "order-pending",
+    "match": true,
+    "latency_toast_to_call_ms": 0
+   },
+   {
+    "pattern": "b2. user cancel of resting limit",
+    "expected": "order-cancelled (immediate, not gated)",
+    "played": null,
+    "match": null,
+    "notes": "NOT DRIVEN: the B limit was placed at the market price (panel price field did not take the -30 value) and filled 29 ms after placement, so there was no resting order to cancel. Plain (non-bracket) cancels bypass the gate in code and emit immediately, but this was not measured live."
+   },
+   {
+    "pattern": "c. limit fill (fast, 29 ms after placed)",
+    "expected": "order-filled-1",
+    "played": null,
+    "match": false,
+    "notes": "FINDING: fill toast was classified (console log) but NO clip played — the processor's 800 ms global debounce (lastAnyAt) ate the fill because the Order Pending clip had played 29 ms earlier. With Pending ON, any limit filling <800 ms after placement loses its Filled sound."
+   },
+   {
+    "pattern": "d. bracket entry (x4)",
+    "expected": "order-filled only; legs silent",
+    "played": "order-filled-1 x4; zero plays for all 16 leg placed/modified toasts",
+    "match": true,
+    "latency_toast_to_call_ms": 0
+   },
+   {
+    "pattern": "e. manual close of bracketed position (x4 incl. cleanup closes)",
+    "expected": "exactly one order-filled; both leg cancels suppressed",
+    "played": "exactly one order-filled-1 each time; zero order-cancelled plays",
+    "match": true,
+    "cancel_to_exec_gaps_ms": [
+     59,
+     67,
+     64,
+     86
+    ]
+   },
+   {
+    "pattern": "f. SL trigger",
+    "expected": "stop-filled only",
+    "played": null,
+    "match": null,
+    "notes": "NOT DRIVEN: modify-leg dialog price input could not be located by the driver (same failure as the capture phase), and the -$3 natural move did not occur inside the window. 'Stop Loss order executed' toast wording remains unverified."
+   },
+   {
+    "pattern": "g. TP trigger",
+    "expected": "target-filled only",
+    "played": null,
+    "match": null,
+    "notes": "NOT DRIVEN: same modify-dialog failure; +$3 natural move did not occur inside the window."
+   },
+   {
+    "pattern": "h. lone SL-leg removal",
+    "expected": "order-cancelled after gate window",
+    "played": null,
+    "match": null,
+    "notes": "NOT DRIVEN: the Orders-grid cancel click for the single SL leg did not take (driver-level failure). By code inspection the designed latency is PAIR_WINDOW_MS 3000 + 100 ms flush offset = ~3100 ms after the toast — this is the delay the user feels."
+   }
+  ],
+  "gate_window_analysis": {
+   "captured_sequences_20261203": "3 manual-close sequences in toast-capture-20261203.json: first-cancel -> claiming-executed gap = 0-1 ms (all toasts share one timestamp; capture poll granularity 400 ms bounds the true gap to <400 ms)",
+   "this_run_sequences": "4 manual-close sequences: cancel -> claiming-executed gaps 59, 67, 64, 86 ms (max 86 ms)",
+   "current_window_ms": 3000,
+   "recommended_window_ms": 1000,
+   "rationale": "1000 ms is >10x the largest gap observed across 7 real close sequences (86 ms) and >2.5x the capture-poll bound (400 ms); it cuts the lone-leg-cancel sound delay from ~3100 ms to ~1100 ms. 1500 ms if extra margin is preferred."
+  },
+  "account_safety": "toast-test only; left flat (Positions 0 / Orders 0, Equity 99,998.95, Realized -1.05 from test fills). tomvault0 never touched."
+ }
+}

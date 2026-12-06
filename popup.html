@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #131722; --panel: #1c2333; --panel2: #232c42; --line: #2a3350;
+    --text: #e6e9f2; --muted: #8a93a8; --accent: #2962ff; --accent2: #4c8dff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", sans-serif;
+    width: 320px; margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+    font-size: 13px;
+  }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  header img { width: 34px; height: 34px; border-radius: 8px; }
+  header .title { font-size: 15px; font-weight: 700; letter-spacing: .2px; }
+  header .ver { font-size: 10px; color: var(--muted); }
+  header .spacer { flex: 1; }
+
+  .switch { position: relative; width: 40px; height: 22px; flex: none; cursor: pointer; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch .track {
+    position: absolute; inset: 0; border-radius: 999px; background: #39415e;
+    transition: background .15s;
+  }
+  .switch .track::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+    border-radius: 50%; background: #fff; transition: transform .15s;
+  }
+  .switch input:checked + .track { background: var(--accent); }
+  .switch input:checked + .track::after { transform: translateX(18px); }
+  .switch.sm { width: 34px; height: 19px; }
+  .switch.sm .track::after { width: 13px; height: 13px; }
+  .switch.sm input:checked + .track::after { transform: translateX(15px); }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  .card h2 {
+    margin: 0 0 10px; font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .volrow { display: flex; align-items: center; gap: 10px; }
+  .volrow input[type="range"] { flex: 1; accent-color: var(--accent); }
+  .volrow .pct { width: 38px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+  .voice {
+    display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--panel2); margin-bottom: 8px; cursor: pointer;
+  }
+  .voice:last-child { margin-bottom: 0; }
+  .voice.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .voice .dot {
+    width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--muted); flex: none;
+  }
+  .voice.selected .dot { border-color: var(--accent2); background: var(--accent2); box-shadow: inset 0 0 0 2.5px var(--panel2); }
+  .voice .name { font-weight: 600; }
+  .voice .spacer { flex: 1; }
+
+  .play {
+    border: 1px solid var(--line); background: #2b3552; color: var(--text);
+    border-radius: 8px; padding: 4px 11px; font-size: 12px; cursor: pointer; flex: none;
+  }
+  .play:hover { background: #354165; }
+
+  .evrow { display: flex; align-items: center; gap: 10px; padding: 7px 2px; }
+  .evrow + .evrow { border-top: 1px solid var(--line); }
+  .evrow .name { flex: 1; }
+
+  .logbox {
+    max-height: 170px; overflow-y: auto; font-family: Consolas, "Courier New", monospace;
+    font-size: 10.5px; line-height: 1.55; color: var(--muted); word-break: break-all;
+  }
+  .logbox .lt { color: var(--accent2); }
+  .logbox .lk { color: var(--text); font-weight: 700; }
+  .logbox .row { padding: 3px 0; border-top: 1px solid var(--line); }
+  .logbox .row:first-child { border-top: none; }
+  .logbtns { display: flex; gap: 8px; margin-top: 10px; }
+  .logbtns .play { flex: 1; padding: 6px 0; }
+
+  footer { color: var(--muted); font-size: 11px; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon128.png" alt="">
+    <div>
+      <div class="title">TV Order Voice</div>
+      <div class="ver">TradingView 約定ボイス</div>
+    </div>
+    <div class="spacer"></div>
+    <label class="switch" title="有効 / 無効">
+      <input type="checkbox" id="enabled"><span class="track"></span>
+    </label>
+  </header>
+
+  <div class="card">
+    <h2>Volume</h2>
+    <div class="volrow">
+      <input type="range" id="volume" min="0" max="1" step="0.05">
+      <span class="pct" id="volpct">90%</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Order Filled Voice</h2>
+    <div class="voice" id="voice1">
+      <span class="dot"></span><span class="name">Order Filled 1</span>
+      <span class="spacer"></span>
+      <button class="play" data-play="1">Play</button>
+    </div>
+    <div class="voice" id="voice2">
+      <span class="dot"></span><span class="name">Order Filled 2</span>
+      <span class="spacer"></span>
+      <button class="play" data-play="2">Play</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Announcements</h2>
+    <div class="evrow"><span class="name">Target Filled</span>
+      <button class="play" data-play-kind="target-filled">Play</button>
+      <label class="switch sm"><input type="checkbox" data-event="target-filled"><span class="track"></span></label></div>
+    <div class="evrow"><span class="name">Stop Filled</span>
+      <button class="play" data-play-kind="stop-filled">Play</button>
+      <label class="switch sm"><input type="checkbox" data-event="stop-filled"><span class="track"></span></label></div>
+    <div class="evrow"><span class="name">Order Cancelled</span>
+      <button class="play" data-play-kind="order-cancelled">Play</button>
+      <label class="switch sm"><input type="checkbox" data-event="order-cancelled"><span class="track"></span></label></div>
+    <div class="evrow"><span class="name">Order Pending</span>
+      <button class="play" data-play-kind="order-pending">Play</button>
+      <label class="switch sm"><input type="checkbox" data-event="order-pending"><span class="track"></span></label></div>
+  </div>
+
+  <div class="card">
+    <h2>Recent Toasts</h2>
+    <div class="logbox" id="toastlog">まだ記録がありません。TradingView で注文・決済をすると、通知の文面がここに残ります。</div>
+    <div class="logbtns">
+      <button class="play" id="copylog">Copy log</button>
+      <button class="play" id="clearlog">Clear</button>
+    </div>
+  </div>
+
+  <footer>設定は TradingView の Settings → Trading（Execution sound の下）にも組み込まれます。約定時はページを一度クリックした後でないと音が出ないことがあります。</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
