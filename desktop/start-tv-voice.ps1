@@ -1,7 +1,10 @@
 # TV Order Voice (Desktop) launcher
-# Starts TradingView Desktop with the CDP debug port, then the watcher.
-# If TradingView is already running WITHOUT the debug port, it cannot be
-# attached afterwards (single-instance) — close it first, then re-run.
+# Starts TradingView Desktop with the CDP debug port. The watcher is
+# normally already resident (install.ps1 registers it at logon); this
+# script starts it too if it is not running.
+# If TradingView is already running WITHOUT the debug port, it cannot
+# be attached afterwards (single-instance) — close it first, then
+# re-run this launcher.
 
 $ErrorActionPreference = 'Stop'
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -11,6 +14,27 @@ function Test-Cdp {
     $null = Invoke-RestMethod -Uri 'http://127.0.0.1:9222/json/version' -TimeoutSec 2
     return $true
   } catch { return $false }
+}
+
+function Test-Watcher {
+  if (Get-Process -Name 'watcher' -ErrorAction SilentlyContinue) { return $true }
+  $procs = Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction SilentlyContinue
+  foreach ($p in $procs) { if ($p.CommandLine -match 'watcher\.cjs') { return $true } }
+  return $false
+}
+
+function Start-Watcher {
+  $exe = Join-Path $dir 'watcher.exe'
+  if (Test-Path $exe) {
+    Start-Process -FilePath $exe -WorkingDirectory $dir -WindowStyle Minimized
+    return
+  }
+  $node = (Get-Command node -ErrorAction SilentlyContinue).Source
+  if ($node) {
+    Start-Process -FilePath $node -ArgumentList "`"$dir\watcher.cjs`"" -WorkingDirectory $dir -WindowStyle Minimized
+  } else {
+    Write-Host 'Neither watcher.exe nor node.exe was found.'
+  }
 }
 
 $tv = Get-Process -Name 'TradingView' -ErrorAction SilentlyContinue
@@ -27,8 +51,8 @@ if (-not (Test-Cdp)) {
     Read-Host 'Press Enter to exit'
     exit 1
   }
-  $exe = Join-Path $pkg.InstallLocation 'TradingView.exe'
-  Start-Process -FilePath $exe -ArgumentList '--remote-debugging-port=9222'
+  $exePath = Join-Path $pkg.InstallLocation 'TradingView.exe'
+  Start-Process -FilePath $exePath -ArgumentList '--remote-debugging-port=9222'
   Write-Host 'TradingView Desktop starting with debug port 9222...'
   for ($i = 0; $i -lt 20 -and -not (Test-Cdp); $i++) { Start-Sleep -Seconds 1 }
   if (-not (Test-Cdp)) {
@@ -38,12 +62,6 @@ if (-not (Test-Cdp)) {
   }
 }
 
-$node = (Get-Command node -ErrorAction SilentlyContinue).Source
-if (-not $node) {
-  Write-Host 'node.exe not found in PATH.'
-  Read-Host 'Press Enter to exit'
-  exit 1
-}
-Start-Process -FilePath $node -ArgumentList "`"$dir\watcher.mjs`"" -WorkingDirectory $dir -WindowStyle Minimized
-Write-Host 'Watcher started (minimized). Order Voice for Desktop is active.'
+if (-not (Test-Watcher)) { Start-Watcher; Write-Host 'Watcher started.' }
+Write-Host 'TV Order Voice for Desktop is active.'
 Start-Sleep -Seconds 2
